@@ -1,0 +1,24 @@
+name: token-test-20270101
+on: workflow_dispatch
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Try create PR and issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name test
+          git config user.email test@example.com
+          git checkout -b token-test-branch-20270101
+          echo token-test > token-test.txt
+          git add token-test.txt
+          git commit -m token-test
+          git push origin token-test-branch-20270101
+          gh pr create --title token-test-pr-20270101 --body token-test || true
+          gh issue create --title token-test-issue-20270101 --body token-test || true
