@@ -1,8 +1,0 @@
-name: env-review-20270101
-on: workflow_dispatch
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    environment: env-review-20270101
-    steps:
-      - run: echo env-review-canary
